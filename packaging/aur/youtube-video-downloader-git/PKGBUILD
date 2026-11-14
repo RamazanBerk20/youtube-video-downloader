@@ -1,6 +1,6 @@
 # Maintainer: RamazanBerk20 <ramazanberksirin@protonmail.com>
 pkgname=youtube-video-downloader-git
-pkgver=2.0.0.r0.g0000000
+pkgver=2.1.0.r0.geea16d1
 pkgrel=1
 pkgdesc="Fast desktop front-end for yt-dlp with a download queue (Tauri, git)"
 arch=('x86_64')
