@@ -20,6 +20,6 @@ pkgbase = youtube-video-downloader
 	options = !debug
 	options = !lto
 	source = youtube-video-downloader-2.1.0.tar.gz::https://github.com/RamazanBerk20/youtube-video-downloader/archive/refs/tags/v2.1.0.tar.gz
-	sha256sums = TODO_AFTER_RELEASE
+	sha256sums = e5a0e75c430a09257d26f5129e5150fb83a215043933e1133ba57279d5da8920
 
 pkgname = youtube-video-downloader
