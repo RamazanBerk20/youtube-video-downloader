@@ -5706,7 +5706,7 @@ dependencies = [
 
 [[package]]
 name = "youtube-downloader"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "dirs 6.0.0",
  "gtk",
