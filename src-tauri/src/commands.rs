@@ -230,15 +230,15 @@ fn install(b: &Arc<Backend>, tool: Tool) -> Result<(), String> {
         Tool::Deno => BannerKind::JsRuntimeMissing,
     };
     let plan = crate::tools::plan(tool);
-    b.dismiss_banner(kind);
     let pkg = tool.package();
     match &plan {
         InstallPlan::Manual { hint } => {
+            b.dismiss_banner(kind);
             b.log_key(None, Level::Info, "banner.manual_install", &[]);
             b.log_text(None, Level::Info, hint);
             return Ok(());
         }
-        InstallPlan::Auto { display, .. } => {
+        InstallPlan::Auto { display, .. } | InstallPlan::Download { display, .. } => {
             b.log_key(None, Level::Info, "log.installing", &[("package", pkg)]);
             b.log_key(
                 None,
@@ -268,6 +268,7 @@ fn install(b: &Arc<Backend>, tool: Tool) -> Result<(), String> {
     };
     match &r {
         Ok(()) => {
+            b.dismiss_banner(kind);
             b.log_key(None, Level::Info, "log.install_done", &[("package", pkg)]);
             b.emit(AppEvent::Install {
                 tool,

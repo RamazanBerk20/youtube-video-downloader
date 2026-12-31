@@ -177,7 +177,7 @@ Totals: **B 49 · B+U 26 · U 34 · C 1** (110 items: 1–109 plus 62a).
 |---|---|---|---|
 | 100 | Coloured frame, message (wrap 600), optional action button (130, `#3a6dd0`), `×` dismiss; stacked; same key replaces | B+U | `Backend::show_banner` (replaces in place, BUG #10), `api.dismissBanner(kind)`. UI draws them. **Built:** `Banners` (tone colour, wrapped text, action button, × → `api.dismissBanner`). |
 | 101 | Kinds and triggers | B+U | Backend triggers: `ffmpegMissing` (red `#7a3030`) at start-up and on an ffmpeg-missing failure; `jsRuntimeMissing` (red) once per session after "requested format is not available" with no deno/node/bun, re-armed after a failed install; `chromiumCookies`, `anyipNotConfigured`, `botDetection` (amber `#7a5a30`) from `rescue::decide`; `appUpdate` (blue `#2a4a78`) from `commands::check_app`; new `ytdlpMissing`. Texts: `banner.ffmpeg_missing`, `banner.js_runtime_missing`, `banner.chromium_cookies`, `banner.anyip_not_configured`, `banner.bot_detection`; for a manual `install` plan show the text plus `banner.manual_install` and `install.hint` (use `banner.no_pm` when the hint starts with "No supported package manager"). Buttons: `button.install` when `install.type === "auto"` → `api.installTool("ffmpeg" | "deno")`; `appUpdate`: `button.update_now` → `applyAppUpdate()` if `canApply` else `openReleasePage()`. **New keys needed:** app-update text with `{version}` (old `banner.update_available` speaks of commits), `ytdlpMissing` text. `git-init` banner: see 106. **Built:** `Banners` (all kinds; install / manual hint / `banner.no_pm`; app update → apply or release page; yt-dlp missing → `api.updateYtdlp`; amber rescue banners open the right settings section). |
-| 102 | Install: dismiss, `log.installing`, `log.install_running`, stream output, re-probe, `log.install_done` / `log.install_failed` + banner again; manual → `banner.manual_install` + hint | B | `commands::install`, `tools::plan_for`, `tools::run_plan` (600 s cap over the whole run, `sudo -n`, BUG #8); `install` events for a spinner. |
+| 102 | Install: dismiss (on success; the banner shows progress and the error), `log.installing`, `log.install_running`, stream output, re-probe, `log.install_done` / `log.install_failed` + banner again; manual → `banner.manual_install` + hint | B | `commands::install`, `tools::plan_for`, `tools::run_plan` (600 s cap over the whole run, `sudo -n`, BUG #8; on Windows `tools::download` instead of winget); `install` events for a spinner. |
 
 ## 1.13 Updates
 
@@ -229,7 +229,7 @@ Totals: **B 49 · B+U 26 · U 34 · C 1** (110 items: 1–109 plus 62a).
 | 11 non-atomic config | `settings::write_atomic` |
 | 12 playlist aborts | `--no-abort-on-error` + `itemErrors` |
 | 13 no integrity, unmanaged yt-dlp, concurrent updates | `ytdlp::Ytdlp` (SHA2-256SUMS, per-session re-verify, daily update, busy lock), `updater` (SHA256SUMS), `UpdateState::busy` |
-| 14 start.bat PATH | obsolete; `process::which` also searches winget's `Links` dir |
+| 14 start.bat PATH | obsolete; `process::which` also searches the app's `tools` dir and winget's `Links` dir |
 | 15 start.sh auto-confirms | obsolete (no launcher script) |
 | 16 close asks nothing | `closeRequested` + `confirm_exit` |
 | 17 unbounded log | `log::SessionLog` (5000) |

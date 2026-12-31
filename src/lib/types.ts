@@ -261,7 +261,7 @@ export type BannerKind =
 export type Tool = "ffmpeg" | "deno";
 
 /** tools::InstallPlan */
-export type InstallPlan = { type: "auto"; display: string } | { type: "manual"; hint: string };
+export type InstallPlan = { type: "auto" | "download"; display: string } | { type: "manual"; hint: string };
 
 /** backend::Banner */
 export interface Banner {

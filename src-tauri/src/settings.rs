@@ -303,6 +303,10 @@ impl Paths {
     pub fn bin_dir(&self) -> PathBuf {
         self.data_dir.join("bin")
     }
+    /// ffmpeg / deno downloaded by the app (Windows).
+    pub fn tool_dir(&self, name: &str) -> PathBuf {
+        self.data_dir.join("tools").join(name)
+    }
     pub fn tmp_dir(&self) -> PathBuf {
         self.data_dir.join("tmp")
     }

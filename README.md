@@ -54,7 +54,9 @@ React/TypeScript UI (it was a Python/CustomTkinter app before version 2).
 ## Requirements
 
 - [`ffmpeg`](https://ffmpeg.org/) on `PATH` (audio extraction, merging, encoding).
-  If it is missing the app shows a banner that guides you to install it.
+  If it is missing the app shows a banner that installs it. On Windows the
+  **Install** button downloads ffmpeg and Deno into the app's data folder after a
+  SHA-256 check; nothing else is needed.
 - A JavaScript runtime on `PATH` — Deno recommended, Node/Bun also work (needed
   by yt-dlp for YouTube's anti-bot challenge solver)
 
@@ -63,7 +65,6 @@ Python is **not** needed any more, and neither is a separate yt-dlp install.
 ```bash
 sudo pacman -S ffmpeg          # Arch / CachyOS
 sudo apt install ffmpeg        # Debian / Ubuntu
-winget install Gyan.FFmpeg     # Windows
 ```
 
 ## Install
@@ -113,7 +114,7 @@ pnpm tauri dev            # run with hot reload
 
 ## Settings and data
 
-| | Settings | Queue / archive / yt-dlp |
+| | Settings | Queue / archive / yt-dlp / downloaded tools |
 |---|---|---|
 | Linux | `~/.config/youtube-downloader/` | `~/.local/share/youtube-downloader/` |
 | Windows | `%APPDATA%\youtube-downloader\` | `%LOCALAPPDATA%\youtube-downloader\` |

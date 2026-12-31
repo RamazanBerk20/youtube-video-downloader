@@ -296,20 +296,21 @@ pub fn run_capture(program: &Path, args: &[&str], timeout: Duration) -> Option<(
 }
 
 /// Extra places tools land that a running process's PATH may not include
-/// yet (winget user-scope shims on Windows).
+/// yet (on Windows: the app's own downloads and winget user-scope shims).
 fn extra_dirs() -> Vec<PathBuf> {
     #[cfg(windows)]
     {
-        std::env::var_os("LOCALAPPDATA")
-            .map(|l| {
-                vec![
-                    PathBuf::from(l)
-                        .join("Microsoft")
-                        .join("WinGet")
-                        .join("Links"),
-                ]
-            })
-            .unwrap_or_default()
+        let paths = crate::settings::Paths::detect();
+        let mut v = vec![paths.tool_dir("ffmpeg"), paths.tool_dir("deno")];
+        if let Some(l) = std::env::var_os("LOCALAPPDATA") {
+            v.push(
+                PathBuf::from(l)
+                    .join("Microsoft")
+                    .join("WinGet")
+                    .join("Links"),
+            );
+        }
+        v
     }
     #[cfg(not(windows))]
     {

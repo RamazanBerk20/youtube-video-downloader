@@ -42,9 +42,12 @@ function BannerView({ b }: { b: Banner }) {
   const t = useT();
   const dispatch = useDispatch();
   const plan = b.install;
+  const tool = b.kind === "ffmpegMissing" ? "ffmpeg" : b.kind === "jsRuntimeMissing" ? "deno" : null;
+  const install = useData((s) => (tool ? s.installs[tool] : undefined));
+  const installing = install?.state === "running";
   const noPm = plan?.type === "manual" && plan.hint.startsWith("No supported package manager");
   let action: { label: string; run: () => void } | null = null;
-  if (plan?.type === "auto") action = { label: t("button.install"), run: () => void api.installTool(b.kind === "ffmpegMissing" ? "ffmpeg" : "deno") };
+  if (tool && (plan?.type === "auto" || plan?.type === "download")) action = { label: t("button.install"), run: () => void api.installTool(tool).catch(() => {}) };
   else if (b.kind === "appUpdate") action = { label: t("button.update_now"), run: () => void (b.canApply ? api.applyAppUpdate() : api.openReleasePage()) };
   else if (b.kind === "ytdlpMissing") action = { label: t("button.download_ytdlp"), run: () => void api.updateYtdlp() };
   else if (b.kind === "botDetection" || b.kind === "chromiumCookies") action = { label: t("button.open_settings"), run: () => dispatch({ type: "openSettings", section: "cookies" }) };
@@ -54,6 +57,8 @@ function BannerView({ b }: { b: Banner }) {
     <div className={`banner ${TONE[b.kind]}`} role="status" data-testid={`banner-${b.kind}`}>
       <div className="banner-text">
         <p>{noPm ? t("banner.no_pm") : t(TEXT[b.kind], { version: b.version ?? "" })}</p>
+        {tool && installing && <p>{t("tools.installing", { package: tool })}</p>}
+        {install?.state === "failed" && <p>{t("log.install_failed", { error: install.error })}</p>}
         {plan?.type === "manual" && !noPm && (
           <p>
             {t("banner.manual_install")} <code dir="ltr">{plan.hint}</code>
@@ -61,7 +66,7 @@ function BannerView({ b }: { b: Banner }) {
         )}
       </div>
       {action && (
-        <button type="button" className="btn small solid" onClick={action.run}>
+        <button type="button" className="btn small solid" disabled={installing} onClick={action.run}>
           {action.label}
         </button>
       )}

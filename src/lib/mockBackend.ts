@@ -416,13 +416,13 @@ class MockBackend {
 
   async install(tool: "ffmpeg" | "deno") {
     const kind: BannerKind = tool === "ffmpeg" ? "ffmpegMissing" : "jsRuntimeMissing";
-    this.banners = this.banners.filter((b) => b.kind !== kind);
-    this.emit({ type: "bannerDismissed", kind });
     this.key(null, "info", "log.installing", { package: tool });
     this.key(null, "info", "log.install_running", { cmd: `pkexec pacman -S --noconfirm ${tool}` });
     this.emit({ type: "install", tool, state: { state: "running" } });
     await new Promise((r) => setTimeout(r, 600 * this.speed));
     this.text(null, "info", `installing ${tool}...`);
+    this.banners = this.banners.filter((b) => b.kind !== kind);
+    this.emit({ type: "bannerDismissed", kind });
     this.key(null, "info", "log.install_done", { package: tool });
     this.emit({ type: "install", tool, state: { state: "done" } });
   }

@@ -19,6 +19,18 @@ async function addUrls(text: string) {
 }
 
 describe("App against the mock backend", () => {
+  it("keeps the ffmpeg banner up until the install ends", async () => {
+    mockControls.setSpeed(0.5); // long enough to see the running state
+    render(<App />);
+    const banner = await screen.findByTestId("banner-ffmpegMissing");
+    const button = within(banner).getByText<HTMLButtonElement>("Install");
+    fireEvent.click(button);
+    await within(banner).findByText("Installing ffmpeg…");
+    expect(button.disabled).toBe(true);
+    await waitFor(() => expect(screen.queryByTestId("banner-ffmpegMissing")).toBeNull());
+    mockControls.setSpeed(0.01);
+  });
+
   it("drives the queue through success, failure, rescue and cancel", async () => {
     render(<App />);
     await waitFor(() => expect(screen.getByTestId("app").dataset.state).toBe("ready"));

@@ -262,7 +262,7 @@ pub struct Task {
     pub created_ms: u64,
 }
 
-const FFMPEG_FRIENDLY: &str = "ffmpeg is required (merging streams or extracting mp3) but is not on PATH. Install:\n  Windows: winget install Gyan.FFmpeg\n  Arch:    sudo pacman -S ffmpeg\n  Debian:  sudo apt install ffmpeg\n  macOS:   brew install ffmpeg";
+const FFMPEG_FRIENDLY: &str = "ffmpeg is required (merging streams or extracting mp3) but is not on PATH. Install:\n  Windows: press Install in this app (Tools tab)\n  Arch:    sudo pacman -S ffmpeg\n  Debian:  sudo apt install ffmpeg\n  macOS:   brew install ffmpeg";
 
 /// Classify yt-dlp's error text (spec 3.2; both ffmpeg messages, BUG #18).
 pub fn classify(error_text: &str) -> ErrorClass {
